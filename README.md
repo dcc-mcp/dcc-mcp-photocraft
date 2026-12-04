@@ -26,13 +26,42 @@ This block is generated from the catalog entry in
 Re-run the generator after changing the catalog.
 <!-- dcc-mcp-coverage-pointer:end -->
 
+## Standard install and enablement
+
+Install the official `dccmcp` CLI first. It is the standard control plane for
+adapter discovery, skill loading, tool inspection and calls. The installer places
+`dccmcp` on `PATH` and creates the `dcc-mcp-cli` compatibility alias for existing
+automation. An AI agent can use the `dcc-mcp` Skill to drive the same CLI.
+
+```bash
+curl -fL https://raw.githubusercontent.com/dcc-mcp/dcc-mcp-cli/main/scripts/install-cli.sh -o install-cli.sh
+cat install-cli.sh
+sh ./install-cli.sh
+dccmcp --version
+```
+
+```powershell
+Invoke-WebRequest https://raw.githubusercontent.com/dcc-mcp/dcc-mcp-cli/main/scripts/install-cli.ps1 -OutFile .\install-cli.ps1
+Get-Content -Raw .\install-cli.ps1
+& .\install-cli.ps1
+dccmcp --version
+```
+
+Windows users can also use `winget install --id DccMcp.DccMcpCli --exact`; macOS
+users can use `brew tap dcc-mcp/tap && brew install dccmcp`. See the
+[CLI repository](https://github.com/dcc-mcp/dcc-mcp-cli) for release details.
+
+`dccmcp` is installed once as the control plane. The Python package below is the
+host-side adapter runtime; installing it does not install a desktop integration
+or register the adapter with a gateway.
+
 ## Why this adapter exists when PhotoCraft already ships an MCP server
 
 **PhotoCraft includes its own MCP server** (`photocraft-cli mcp`), and its documentation shows how to register it directly with an agent. If that is all you need, use it — this package does not replace it.
 
 This adapter adds the things a standalone MCP server does not provide:
 
-- **One control plane across every DCC.** PhotoCraft becomes one entry in the same tool registry as Maya, Blender, Houdini, Nuke and the rest, so an agent discovers and calls it through the same `dcc-mcp-cli` commands and the same gateway instead of managing a second set of per-app connections.
+- **One control plane across every DCC.** PhotoCraft becomes one entry in the same tool registry as Maya, Blender, Houdini, Nuke and the rest, so an agent discovers and calls it through the same `dccmcp` commands and the same gateway instead of managing a second set of per-app connections.
 - **Cross-DCC orchestration.** A workflow can move from PhotoCraft to another host in one session — for example, compositing an edit here and exporting the result elsewhere.
 - **Sidecar lifecycle and discovery.** The adapter registers the running instance, reports readiness, and exposes a doctor that distinguishes "PhotoCraft is not installed" from "PhotoCraft is installed but misconfigured".
 - **Host detection without Rust.** It finds the `photocraft-cli` binary whether it arrived inside a GUI package or as a standalone archive, on Windows, macOS and Linux.
@@ -46,8 +75,19 @@ What it deliberately does **not** do is reimplement PhotoCraft's command set. Th
 
 ## Installation
 
+The `dccmcp` CLI from the standard path above is installed separately from this
+Python adapter package. Install the adapter runtime with:
+
 ```bash
 pip install dcc-mcp-photocraft
+```
+
+After starting the adapter below, confirm it through the CLI:
+
+```bash
+dccmcp list
+dccmcp search --query "photocraft document" --dcc-type photocraft
+dccmcp describe <tool_slug>
 ```
 
 Verify the host is reachable:
@@ -173,7 +213,7 @@ output, response and native-session time limits are enforced separately. Secure
 file publication requires descriptor-relative no-follow support; unsupported
 platforms fail before native editing rather than weakening these guards.
 
-Core 0.20.44 is the tested minimum. The default adapter remains Python 3.9+;
+Core 0.22.2 is the tested minimum. The default adapter remains Python 3.9+;
 optional live showcase tooling uses Python 3.10+ dependencies. The CLI is
 headless native, not the desktop GUI. Actual native acceptance is qualified
 against official Linux x86_64 PhotoCraft v0.8.2; other versions are discovered at
