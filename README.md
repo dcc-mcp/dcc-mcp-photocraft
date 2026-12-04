@@ -75,6 +75,9 @@ What it deliberately does **not** do is reimplement PhotoCraft's command set. Th
 
 ## Installation
 
+The `dccmcp` CLI from the standard path above is installed separately from this
+Python adapter package. Install the adapter runtime with:
+
 ```bash
 pip install dcc-mcp-photocraft
 ```
