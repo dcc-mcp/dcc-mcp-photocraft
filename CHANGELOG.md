@@ -1,5 +1,17 @@
 # Changelog
 
+## [0.2.2](https://github.com/dcc-mcp/dcc-mcp-photocraft/compare/v0.2.1...v0.2.2) (2026-12-05)
+
+
+### Bug Fixes
+
+* require dcc-mcp-core 0.22.2 for the shared registry ([#14](https://github.com/dcc-mcp/dcc-mcp-photocraft/issues/14)) ([6943bdf](https://github.com/dcc-mcp/dcc-mcp-photocraft/commit/6943bdf1f7bb2a07bb154cb4944914a0cc6be823))
+
+
+### Documentation
+
+* refresh the generated DCC-MCP host matrix pointer ([#10](https://github.com/dcc-mcp/dcc-mcp-photocraft/issues/10)) ([64846d0](https://github.com/dcc-mcp/dcc-mcp-photocraft/commit/64846d082fab3b1f7241a8a93520d7ff6e83df3f))
+
 ## [0.2.1](https://github.com/dcc-mcp/dcc-mcp-photocraft/compare/v0.2.0...v0.2.1) (2026-10-25)
 
 
