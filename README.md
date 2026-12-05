@@ -173,7 +173,7 @@ output, response and native-session time limits are enforced separately. Secure
 file publication requires descriptor-relative no-follow support; unsupported
 platforms fail before native editing rather than weakening these guards.
 
-Core 0.20.44 is the tested minimum. The default adapter remains Python 3.9+;
+Core 0.22.2 is the tested minimum. The default adapter remains Python 3.9+;
 optional live showcase tooling uses Python 3.10+ dependencies. The CLI is
 headless native, not the desktop GUI. Actual native acceptance is qualified
 against official Linux x86_64 PhotoCraft v0.8.2; other versions are discovered at
