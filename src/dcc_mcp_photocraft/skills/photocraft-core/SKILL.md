@@ -5,7 +5,7 @@ description: >-
   tables the installed PhotoCraft publishes, and drive the running PhotoCraft
   desktop app.
 license: MIT
-compatibility: "PhotoCraft CLI with runtime-discovered capabilities; dcc-mcp-core 0.20.44+"
+compatibility: "PhotoCraft CLI with runtime-discovered capabilities; dcc-mcp-core 0.22.2+"
 allowed-tools: "python"
 metadata:
   dcc-mcp:
