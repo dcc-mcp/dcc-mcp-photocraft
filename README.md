@@ -1,10 +1,10 @@
 # DCC Buddy for PhotoCraft
 
 <picture>
-  <source media="(max-width: 540px) and (prefers-color-scheme: dark)" srcset="docs/assets/dcc-buddy-photocraft-icon-dark.svg" width="32" height="32">
-  <source media="(max-width: 540px)" srcset="docs/assets/dcc-buddy-photocraft-icon.svg" width="32" height="32">
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dcc-buddy-photocraft-dark.svg">
-  <img src="docs/assets/dcc-buddy-photocraft.svg" alt="DCC Buddy for PhotoCraft" width="600">
+  <source media="(max-width: 540px) and (prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/dcc-mcp/artwork/93d5f7b55ddb6877c1e3857d3e64252e6b17d667/studio/adapters/photocraft/icon-dark.svg" width="32" height="32">
+  <source media="(max-width: 540px)" srcset="https://raw.githubusercontent.com/dcc-mcp/artwork/93d5f7b55ddb6877c1e3857d3e64252e6b17d667/studio/adapters/photocraft/icon-light.svg" width="32" height="32">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/dcc-mcp/artwork/93d5f7b55ddb6877c1e3857d3e64252e6b17d667/studio/adapters/photocraft/lockup-dark.svg">
+  <img src="https://raw.githubusercontent.com/dcc-mcp/artwork/93d5f7b55ddb6877c1e3857d3e64252e6b17d667/studio/adapters/photocraft/lockup-light.svg" alt="DCC Buddy for PhotoCraft" width="600">
 </picture>
 
 [![PyPI version](https://img.shields.io/pypi/v/dcc-mcp-photocraft.svg)](https://pypi.org/project/dcc-mcp-photocraft/)
@@ -55,8 +55,8 @@ What it deliberately does **not** do is reimplement PhotoCraft's command set. Th
 
 <p>
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dcc-buddy-photocraft-icon-dark.svg">
-    <img src="docs/assets/dcc-buddy-photocraft-icon.svg" width="32" height="32" alt="" align="middle">
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/dcc-mcp/artwork/93d5f7b55ddb6877c1e3857d3e64252e6b17d667/studio/adapters/photocraft/icon-dark.svg">
+    <img src="https://raw.githubusercontent.com/dcc-mcp/artwork/93d5f7b55ddb6877c1e3857d3e64252e6b17d667/studio/adapters/photocraft/icon-light.svg" width="32" height="32" alt="" align="middle">
   </picture>
   Use <code>dcc-mcp-photocraft-install</code> to check the external host. The CLI supports headless editing without a desktop session.
 </p>
