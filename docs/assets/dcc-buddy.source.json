@@ -1,0 +1,46 @@
+{
+  "schema": 1,
+  "source": "dcc-mcp/artwork",
+  "revision": "93d5f7b55ddb6877c1e3857d3e64252e6b17d667",
+  "parent": "0.2.0-rc.1",
+  "host": "photocraft",
+  "product": "DCC Buddy for PhotoCraft",
+  "manifest": "studio/adapters/manifest.json",
+  "manifestSha256": "29e3a18cd433cdf2c53e8a2fc39cbd134d61b2cbda1989c59490e35a804f4e74",
+  "status": "candidate",
+  "signoff": "pending",
+  "usage": {
+    "readmes": [
+      "README.md"
+    ],
+    "installation": "README.md",
+    "wheel": "dcc_mcp_photocraft/artwork",
+    "colors": "unchanged",
+    "minimumWidth": {
+      "lockup": 480,
+      "icon": 16
+    }
+  },
+  "files": [
+    {
+      "source": "studio/adapters/photocraft/lockup-light.svg",
+      "path": "docs/assets/dcc-buddy-photocraft.svg",
+      "sha256": "dc72909c5aae5ffe342eafa8d69e5022a4e22c7cfd189e0f900e184fe29dccde"
+    },
+    {
+      "source": "studio/adapters/photocraft/lockup-dark.svg",
+      "path": "docs/assets/dcc-buddy-photocraft-dark.svg",
+      "sha256": "0613df33c7902d398f412149a3805a567413be0287d2a72954db641503d14a51"
+    },
+    {
+      "source": "studio/adapters/photocraft/icon-light.svg",
+      "path": "docs/assets/dcc-buddy-photocraft-icon.svg",
+      "sha256": "c654309a11221142874bd80c0621b08b7c88ba61ea7c9036ced1aa64a5b91c95"
+    },
+    {
+      "source": "studio/adapters/photocraft/icon-dark.svg",
+      "path": "docs/assets/dcc-buddy-photocraft-icon-dark.svg",
+      "sha256": "c1ae1c81cd39450f098aefbfa9417a4afff29201f1736ad9d89e55b7887413c4"
+    }
+  ]
+}

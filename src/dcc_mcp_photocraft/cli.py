@@ -14,7 +14,7 @@ from .host import probe
 def _build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="dcc-mcp-photocraft",
-        description="PhotoCraft adapter for the DCC Model Context Protocol.",
+        description="DCC Buddy for PhotoCraft — external image editing and diagnostics.",
     )
     parser.add_argument("--version", action="version", version=f"dcc-mcp-photocraft {__version__}")
     subparsers = parser.add_subparsers(dest="command")
