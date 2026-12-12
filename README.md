@@ -1,4 +1,11 @@
-# dcc-mcp-photocraft
+# DCC Buddy for PhotoCraft
+
+<picture>
+  <source media="(max-width: 540px) and (prefers-color-scheme: dark)" srcset="docs/assets/dcc-buddy-photocraft-icon-dark.svg" width="32" height="32">
+  <source media="(max-width: 540px)" srcset="docs/assets/dcc-buddy-photocraft-icon.svg" width="32" height="32">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dcc-buddy-photocraft-dark.svg">
+  <img src="docs/assets/dcc-buddy-photocraft.svg" alt="DCC Buddy for PhotoCraft" width="600">
+</picture>
 
 [![PyPI version](https://img.shields.io/pypi/v/dcc-mcp-photocraft.svg)](https://pypi.org/project/dcc-mcp-photocraft/)
 [![Python versions](https://img.shields.io/pypi/pyversions/dcc-mcp-photocraft.svg)](https://pypi.org/project/dcc-mcp-photocraft/)
@@ -45,6 +52,14 @@ What it deliberately does **not** do is reimplement PhotoCraft's command set. Th
 - [PhotoCraft](https://github.com/storytold/photocraft) 0.2 or newer — only `photocraft-cli` is required; the desktop app is optional
 
 ## Installation
+
+<p>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dcc-buddy-photocraft-icon-dark.svg">
+    <img src="docs/assets/dcc-buddy-photocraft-icon.svg" width="32" height="32" alt="" align="middle">
+  </picture>
+  Use <code>dcc-mcp-photocraft-install</code> to check the external host. The CLI supports headless editing without a desktop session.
+</p>
 
 ```bash
 pip install dcc-mcp-photocraft

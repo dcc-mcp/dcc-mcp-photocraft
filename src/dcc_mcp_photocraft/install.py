@@ -39,7 +39,7 @@ def main(argv: Sequence[str] | None = None) -> int:
     """Run the install self-check."""
     parser = argparse.ArgumentParser(
         prog="dcc-mcp-photocraft-install",
-        description="Verify that this machine can drive PhotoCraft.",
+        description="DCC Buddy for PhotoCraft — verify local host access.",
     )
     parser.add_argument("--json", action="store_true", dest="as_json")
     args = parser.parse_args(list(sys.argv[1:] if argv is None else argv))
