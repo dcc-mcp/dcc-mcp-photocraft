@@ -1,5 +1,20 @@
 # Changelog
 
+## [0.3.0](https://github.com/dcc-mcp/dcc-mcp-photocraft/compare/v0.2.2...v0.3.0) (2026-12-12)
+
+
+### Features
+
+* refresh DCC Buddy branding for PhotoCraft ([3cd95e6](https://github.com/dcc-mcp/dcc-mcp-photocraft/commit/3cd95e605e0a0db54b2eda3ef2cc2de010a86bd2))
+* refresh DCC Buddy branding for PhotoCraft ([f950f43](https://github.com/dcc-mcp/dcc-mcp-photocraft/commit/f950f439c95893774f4f56dbc3ec87ac864d3716))
+
+
+### Documentation
+
+* pin published package images to the artwork revision ([919a2a3](https://github.com/dcc-mcp/dcc-mcp-photocraft/commit/919a2a3d631bd218ee89f3e8fb671f6fe6ecd805))
+* regenerate the DCC Buddy host matrix pointer ([9080b21](https://github.com/dcc-mcp/dcc-mcp-photocraft/commit/9080b21b963e6f8d4346590eba9822c6f900db62))
+* regenerate the DCC Buddy host matrix pointer ([8b906b6](https://github.com/dcc-mcp/dcc-mcp-photocraft/commit/8b906b6991fe4e83de559101ec5b611968507aae))
+
 ## [0.2.2](https://github.com/dcc-mcp/dcc-mcp-photocraft/compare/v0.2.1...v0.2.2) (2026-12-06)
 
 
