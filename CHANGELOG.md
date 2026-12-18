@@ -1,5 +1,25 @@
 # Changelog
 
+## [0.4.0](https://github.com/dcc-mcp/dcc-mcp-photocraft/compare/v0.3.0...v0.4.0) (2026-12-18)
+
+
+### Features
+
+* integrate PhotoCraft launcher discovery and native evidence ([79d4688](https://github.com/dcc-mcp/dcc-mcp-photocraft/commit/79d46885f0204e9675c145d71c4ed7323d7fd1ce))
+* integrate PhotoCraft launcher discovery and native evidence ([114f148](https://github.com/dcc-mcp/dcc-mcp-photocraft/commit/114f1489f636edd85ddba6ce755fb85e3cea62e9))
+
+
+### Bug Fixes
+
+* read back native selection after mask creation ([4b4de6a](https://github.com/dcc-mcp/dcc-mcp-photocraft/commit/4b4de6a060c0893aa8a85455d59d4da945c068b0))
+* validate both official Curves readback formats ([282fa11](https://github.com/dcc-mcp/dcc-mcp-photocraft/commit/282fa119c391321a70caa140fdf2f9b5c5e6a35c))
+
+
+### Documentation
+
+* adopt dccmcp CLI and clarify adapter install boundary ([76fc967](https://github.com/dcc-mcp/dcc-mcp-photocraft/commit/76fc967f41af370ae52b36c8fb7734d3f7e32c25))
+* adopt dccmcp CLI and update core baseline ([ed4b65f](https://github.com/dcc-mcp/dcc-mcp-photocraft/commit/ed4b65f9f4097e1c33187460a9bd1b345a491f9a))
+
 ## [0.3.0](https://github.com/dcc-mcp/dcc-mcp-photocraft/compare/v0.2.2...v0.3.0) (2026-12-12)
 
 
