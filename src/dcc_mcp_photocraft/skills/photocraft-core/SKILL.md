@@ -41,7 +41,8 @@ image workflow still exposes only its reviewed typed translations.
 `ui_screenshot` and `ui_inspect` need the desktop app started with
 `--control <port>`, plus the token it was launched with. Point
 `PHOTOCRAFT_CONTROL_PORT` at the port and supply the credential through
-`PHOTOCRAFT_CONTROL_TOKEN` or `PHOTOCRAFT_CONTROL_TOKEN_FILE`. When no instance is
+`PHOTOCRAFT_CONTROL_TOKEN` or `PHOTOCRAFT_CONTROL_TOKEN_FILE` (never both —
+setting both together is rejected as mutually exclusive). When no instance is
 attached these actions fail with guidance rather than returning an empty result.
 
 Unlike the sibling PdfCraft adapter, PhotoCraft does not write its port to a
@@ -77,8 +78,11 @@ It accepts only typed `steps`, at most 48. Supported op values: `open_png`,
 
 Inputs and outputs are relative to separate launcher-configured read/write roots.
 No overwrite, arbitrary command/JSON facade, external native project import,
-control_call, GUI or Web editing is provided by this workflow. Actual native
-qualification is Linux x86_64 v0.8.2; discovery of another version is not testing.
+control_call, GUI or Web editing is provided by this workflow. Current
+qualification target is PhotoCraft `v0.24.6` (see
+`docs/runtime-qualification.json` for verified Windows readback, pending Linux
+CI status, and historical `v0.8.2` / `v0.15.1` records); discovery of another
+version is not testing.
 The native task uses current MCP tool schemas; engine params use reviewed local
 bounds because the host's engine catalog only has prose parameter descriptions.
 

@@ -89,7 +89,14 @@ def read_token(token: str | None = None, token_file: str | Path | None = None) -
 
     Upstream accepts either form and prefers the file, because a token on the
     command line is visible to every process that can read the process table.
+    Passing both is a usage error upstream (exit 2), so it is refused here too
+    rather than silently preferring one credential over the other. An empty
+    string counts as unset.
     """
+    if token and token_file:
+        raise ControlChannelUnavailable(
+            "PHOTOCRAFT_CONTROL_TOKEN and PHOTOCRAFT_CONTROL_TOKEN_FILE are mutually exclusive; set only one"
+        )
     if token:
         return token
     if token_file:

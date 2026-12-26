@@ -1,13 +1,19 @@
 # Native image workflow
 
+> **Qualification update:** See [`docs/runtime-qualification.json`](runtime-qualification.json)
+> for the refreshed PhotoCraft `v0.24.6` baseline (RFC-0052 headless coverage,
+> verified Windows/Linux checksums, `14/14` Windows readback receipt, and open
+> RFC-0015 / RFC-0090 upstream confinement gaps). The `v0.8.2` acceptance record
+> below is preserved as historical provenance.
+
 ## What is added
 
 One focused `execute_photocraft_image_batch` Skill tool preserves the existing
 Core adapter architecture and its five discovery/document/UI tools. Each batch
 owns one fresh official headless `photocraft-cli mcp` session. Fixed Skill entry
 scripts bind action identity; constructor binary/read/write configuration is
-scoped to the current server instance. The startup/readiness contract is tested
-against Core 0.20.44. Existing catalog calls use the actual one-shot `commands`
+scoped to the current server instance. The adapter requires `dcc-mcp-core>=0.22.2`
+(the historical `v0.8.2` run below used `Core 0.20.44`). Existing catalog calls use the actual one-shot `commands`
 shape without invalid root flags. Existing document inspection uses a scoped
 `serve` open/inspect/close batch, with every nested result checked, rather than
 unscoped one-shot file access. External UI socket clients run with `any` Python thread

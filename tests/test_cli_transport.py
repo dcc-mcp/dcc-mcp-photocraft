@@ -248,3 +248,69 @@ def test_info_requires_read_authority_and_checks_every_native_step(tmp_path, mon
         monkeypatch.setattr(CliTransport, "_serve_lines", lambda self, request, value=bad: value)
         with pytest.raises(CliError, match="failed or incomplete"):
             transport.info("original.pcraft")
+
+
+@pytest.mark.parametrize(
+    "args",
+    [
+        ["commands", "--json", "--automation-read-root", "/in"],
+        ["info", "a.pcraft", "--automation-read-root=/in"],
+        ["run", "--automation-write-root", "/out"],
+        ["run", "--automation-write-root=/out"],
+    ],
+)
+def test_one_shot_run_rejects_automation_root_flags(tmp_path, monkeypatch, args):
+    """RFC-0015 / upstream CLI: root flags belong after serve or mcp only."""
+    import subprocess
+
+    def forbidden(*a, **k):
+        pytest.fail("one-shot run must reject automation root flags before spawning")
+
+    monkeypatch.setattr(subprocess, "run", forbidden)
+    stub = tmp_path / "photocraft-cli"
+    stub.touch()
+
+    with pytest.raises(CliError, match="only valid for headless"):
+        CliTransport(stub).run(args)
+
+
+@pytest.mark.parametrize(
+    "read_root, write_root, expected",
+    [
+        (None, None, []),
+        ("/in", None, ["--automation-read-root", "/in"]),
+        (None, "/out", ["--automation-write-root", "/out"]),
+        ("/in", "/out", ["--automation-read-root", "/in", "--automation-write-root", "/out"]),
+        ("", "", []),
+    ],
+)
+def test_authority_args_are_independent_and_single_write_root(tmp_path, read_root, write_root, expected):
+    stub = tmp_path / "photocraft-cli"
+    stub.touch()
+
+    args = CliTransport(stub, read_root=read_root, write_root=write_root)._authority_args()
+
+    assert args == expected
+    assert args.count("--automation-write-root") <= 1
+
+
+def test_runtime_qualification_receipt_structure():
+    """Verify the checked-in qualification receipt is valid JSON with required sections."""
+    receipt_path = Path(__file__).resolve().parents[1] / "docs" / "runtime-qualification.json"
+    receipt = json.loads(receipt_path.read_text(encoding="utf-8"))
+    required_keys = {
+        "schema_version",
+        "adapter",
+        "qualified_upstream",
+        "runtime_discovery",
+        "rfc0052_headless_coverage",
+        "confinement_audit",
+        "verification_matrix",
+        "promotion_readiness",
+    }
+    assert required_keys <= set(receipt)
+    coverage = receipt["rfc0052_headless_coverage"]
+    breakdown = coverage["no_breakdown"]
+    assert coverage["no"] == breakdown["window"] + breakdown["os"] + breakdown["engine_gap"]
+    assert receipt["verification_matrix"]["desktop_gui_control_channel"]["status"] == "unqualified"
+    assert receipt["verification_matrix"]["web_wasm"]["status"] == "unqualified"

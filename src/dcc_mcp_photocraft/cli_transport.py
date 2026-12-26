@@ -86,6 +86,10 @@ class CliTransport:
         """Run one subcommand and return its stdout, raising on a non-zero exit."""
         # Root flags are supported only by native mcp/serve, never one-shot
         # commands/info/run. Scoped document reads use serve below.
+        for arg in args:
+            flag = arg.split("=", 1)[0]
+            if flag in {"--automation-read-root", "--automation-write-root"}:
+                raise CliError(f"{flag} is only valid for headless `serve` or `mcp` sessions, not one-shot subcommands")
         command = [self._binary, *args]
         try:
             completed = subprocess.run(

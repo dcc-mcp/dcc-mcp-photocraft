@@ -620,8 +620,21 @@ def test_platform_without_secure_publication_fails_closed(fake_host, monkeypatch
     assert not fake_host.processes
 
 
-def test_independent_root_authorities_required(fake_host):
-    fake_host.transport.read_root = None
+@pytest.mark.parametrize(
+    "read_root, write_root",
+    [
+        (None, "keep"),
+        ("keep", None),
+        (None, None),
+        ("", "keep"),
+        ("keep", ""),
+    ],
+)
+def test_independent_root_authorities_required(fake_host, read_root, write_root):
+    if read_root is None or read_root == "":
+        fake_host.transport.read_root = read_root
+    if write_root is None or write_root == "":
+        fake_host.transport.write_root = write_root
     with pytest.raises(CliError, match="independent"):
         batch.execute_image_batch(fake_host.transport, [opening()])
     assert not fake_host.processes

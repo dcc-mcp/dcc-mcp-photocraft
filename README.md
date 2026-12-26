@@ -174,6 +174,34 @@ Two things about this channel are easy to get wrong:
 
 Read and write authority are independent: a read fails without a read root and a write fails without a write root, so grant each one you need at launch.
 
+### Confinement and connected-mode safety (RFC-0015 / RFC-0090)
+
+- **Headless root flags.** `--automation-read-root` (repeatable) and `--automation-write-root` (single directory) apply to `photocraft-cli serve` and `photocraft-cli mcp`, never to one-shot subcommands (`commands`, `info`, `run`). `CliTransport.run` rejects those flags before spawning a subprocess.
+- **Scoped adapter operations.** `document_info` requires `PHOTOCRAFT_READ_ROOT` and runs a fixed `serve` batch. `execute_photocraft_image_batch` requires both `PHOTOCRAFT_READ_ROOT` and `PHOTOCRAFT_WRITE_ROOT` and gives its owned native MCP child access only to a private staging directory.
+- **Mutually exclusive credentials.** Never set both `PHOTOCRAFT_CONTROL_TOKEN` and `PHOTOCRAFT_CONTROL_TOKEN_FILE` together (upstream exits `2`; `control_channel.read_token` also rejects both without echoing credentials). An empty value counts as unset.
+- **Bridge and live auto-connect caveats on `v0.24.6`.** In bridge mode, configure automation roots on the desktop app; passing root flags to `photocraft-cli mcp --bridge` is rejected upstream (exit `2`). However, live probing of `v0.24.6` confirmed two open upstream gaps against [RFC-0015](https://github.com/storytold/craft-contrib/blob/main/rfcs/0015-confined-file-access.md) and [RFC-0090](https://github.com/storytold/craft-contrib/blob/main/rfcs/0090-rule-18-connected-agents.md): `photocraft-cli mcp` (with or without `--headless`) still answers MCP `initialize` when one or both roots are omitted (enforcing denial per file operation instead of refusing startup), and `mcp --bridge` answers `initialize` lazily before confirming the desktop enforces roots.
+- **`--headless` compatibility.** PhotoCraft `v0.24.6` added `--headless` on `photocraft-cli mcp` so clients can opt out of auto-connecting to an open window when the desktop app enables `AI-MCP`. The adapter intentionally omits `--headless` in `execute_photocraft_image_batch` to stay compatible with PhotoCraft `v0.2.0` through `v0.15.1` (which do not accept that flag).
+
+## Headless coverage and known gaps (RFC-0052)
+
+Qualified upstream baseline: [storytold/photocraft v0.24.6](https://github.com/storytold/photocraft/releases/tag/v0.24.6) (commit `3d66f4ef4448acd3ff969884df052d4b8cacf2f7`, published `2026-12-10`). Machine-readable receipts, verified checksums, and observed CLI behavior live in [`docs/runtime-qualification.json`](docs/runtime-qualification.json).
+
+- **Menu parity (`v0.24.6`):** `672 / 672` menu items live (`100.0%`).
+- **Headless reach (`v0.24.6`, [RFC-0052](https://github.com/storytold/photocraft/blob/v0.24.6/docs/parity-checklist.md)):** `521 yes`, `48 no` (`48 window`, `0 os`, `0 engine-gap`), `0 partial`, `103 unknown`.
+- **Unreleased `main` snapshot (not qualified):** commit `a32853ca32c6495efde43f462f4521f61a9d4048` (`2026-12-25`) reports `714 / 718` live menu items and `557 yes`, `57 no` (`53 window`, `0 os`, `4 engine-gap`), `0 partial`, `104 unknown`.
+- **Observed `v0.24.6` discovery:** `1,040` commands via `photocraft-cli commands --json`, `961` via MCP `command_list`, `19` `serve` methods, and `20` native MCP tools; all `9` MCP tools and `7` engine commands required by `execute_photocraft_image_batch` passed schema/parameter preflight.
+- **Verification boundary:** Windows x64 `v0.24.6` CLI readback passed `14 / 14` checks via `scripts/native_readback.py` (`dcc-mcp-core 0.22.6`). Linux x86_64 bounded round-trip editing is wired into the `Official Linux native image workflow` CI job for `v0.24.6` and should not be treated as qualified until that CI run passes. Windows bounded editing remains disabled by design because POSIX `dir_fd` / `O_NOFOLLOW` publication is unavailable. Desktop GUI control and Web/WASM remain unqualified.
+
+## Promotion readiness criteria
+
+Moving from `Experimental` to a production-supported headless adapter requires:
+
+1. Green `Official Linux native image workflow` CI against the qualified upstream release (`v0.24.6` or newer), covering round-trip save/close/reopen, mask and Curves readback, pixel/container checks, rejection recovery, and process cleanup.
+2. Verified Windows and Linux CLI discovery across official portable/installer layouts and Craft Launcher manifest hints.
+3. Deterministic error handling for missing binaries, invalid/missing roots, mutually exclusive control credentials, timeouts, and non-replayed partial failures.
+4. Closure of upstream RFC-0015 / RFC-0090 startup and connected-mode confinement gaps before qualifying bridged or default live MCP modes.
+5. No unexplained regression across bounded round-trip fixtures on supported Python 3.9+ and `dcc-mcp-core >=0.22.2`.
+
 ## Host maturity
 
 PhotoCraft is **pre-1.0 software** and upstream describes it as early alpha. Expect the command table to keep changing; discover it at runtime rather than relying on a fixed list.
@@ -243,14 +271,18 @@ platforms fail before native editing rather than weakening these guards.
 
 Core 0.22.2 is the tested minimum. The default adapter remains Python 3.9+;
 optional live showcase tooling uses Python 3.10+ dependencies. The CLI is
-headless native, not the desktop GUI. Actual native acceptance is qualified
-against official Linux x86_64 PhotoCraft v0.8.2; other versions are discovered at
-runtime but are not claimed tested merely because their schemas are compatible.
-See [native workflow and qualification](docs/native-image-workflow.md).
+headless native, not the desktop GUI. The current qualification target is
+official PhotoCraft `v0.24.6` (Windows x64 readback verified `14 / 14`; Linux
+x86_64 bounded round-trip CI updated to `v0.24.6`, pending CI confirmation);
+historical `v0.8.2` and `v0.15.1` acceptance records remain linked for
+provenance. Other versions are discovered at runtime and are not claimed tested
+merely because their schemas are compatible.
+See [`docs/runtime-qualification.json`](docs/runtime-qualification.json) and
+[native workflow and qualification](docs/native-image-workflow.md).
 
 ### Web mode
 
-The released [v0.8.2 web shell](https://github.com/storytold/photocraft/blob/d43db3e153c76aefce9b32cef9099e458eaf17a8/apps/photocraft-web/src/web.rs)
+The released [v0.24.6 web shell](https://github.com/storytold/photocraft/blob/3d66f4ef4448acd3ff969884df052d4b8cacf2f7/apps/photocraft-web/src/web.rs)
 provides UI and file flows, but no reviewed exported live-document editing
 command dispatcher was found. No Web adapter or maintained source overlay is
 introduced here. Native MCP success does not qualify Web/WASM or desktop GUI.
