@@ -72,8 +72,38 @@ def test_read_endpoint_requires_a_token():
         read_endpoint(7878)
 
 
-def test_read_token_prefers_a_literal_token():
+def test_read_token_accepts_a_literal_token():
     assert read_token("literal", None) == "literal"
+
+
+def test_read_token_rejects_both_literal_and_file(tmp_path):
+    """Upstream rejects passing both credential sources together (exit 2)."""
+    path = tmp_path / "photocraft-control.token"
+    path.write_text(TEST_TOKEN, encoding="utf-8")
+
+    with pytest.raises(ControlChannelUnavailable, match="mutually exclusive") as excinfo:
+        read_token("literal-secret-value", path)
+
+    assert "literal-secret-value" not in str(excinfo.value)
+    assert TEST_TOKEN not in str(excinfo.value)
+
+
+def test_read_token_treats_empty_literal_as_unset(tmp_path):
+    path = tmp_path / "photocraft-control.token"
+    path.write_text(TEST_TOKEN, encoding="utf-8")
+
+    assert read_token("", path) == TEST_TOKEN
+
+
+def test_endpoint_from_env_rejects_both_token_and_token_file(tmp_path, monkeypatch):
+    path = tmp_path / "photocraft-control.token"
+    path.write_text(TEST_TOKEN, encoding="utf-8")
+    monkeypatch.setenv("PHOTOCRAFT_CONTROL_PORT", "7878")
+    monkeypatch.setenv("PHOTOCRAFT_CONTROL_TOKEN", "literal-secret-value")
+    monkeypatch.setenv("PHOTOCRAFT_CONTROL_TOKEN_FILE", str(path))
+
+    with pytest.raises(ControlChannelUnavailable, match="mutually exclusive"):
+        endpoint_from_env()
 
 
 def test_read_token_reads_a_token_file(tmp_path):

@@ -153,3 +153,20 @@ def test_main_json_output_is_parseable(monkeypatch, tmp_path, clean_env, capsys)
     doctor.main(["--json"])
 
     assert json.loads(capsys.readouterr().out)["dcc"] == "photocraft"
+
+
+def test_doctor_rejects_both_token_and_token_file_without_leaking(monkeypatch, tmp_path, clean_env):
+    _no_binaries(monkeypatch, tmp_path)
+    token = "secret-literal-token-" + "z" * 44
+    token_file = tmp_path / "photocraft-control.token"
+    token_file.write_text("file-secret-" + "y" * 52, encoding="utf-8")
+    monkeypatch.setenv("PHOTOCRAFT_CONTROL_PORT", "7878")
+    monkeypatch.setenv("PHOTOCRAFT_CONTROL_TOKEN", token)
+    monkeypatch.setenv("PHOTOCRAFT_CONTROL_TOKEN_FILE", str(token_file))
+
+    report = doctor.doctor_report()
+
+    assert report["status"] == "error"
+    assert report["checks"]["control_port"]["status"] == "error"
+    assert "mutually exclusive" in report["checks"]["control_port"]["detail"]
+    assert token not in json.dumps(report)

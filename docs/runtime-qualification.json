@@ -1,0 +1,249 @@
+{
+  "schema_version": "1.0",
+  "generated_at": "2026-12-26T00:20:00Z",
+  "adapter": {
+    "name": "dcc-mcp-photocraft",
+    "version": "0.4.0",
+    "maturity": "experimental",
+    "python_requires": ">=3.9",
+    "core_requirement": ">=0.22.2,<1.0.0",
+    "tested_core_version": "0.22.6"
+  },
+  "qualified_upstream": {
+    "repository": "storytold/photocraft",
+    "tag": "v0.24.6",
+    "commit": "3d66f4ef4448acd3ff969884df052d4b8cacf2f7",
+    "published_at": "2026-12-10T22:33:27Z",
+    "release_url": "https://github.com/storytold/photocraft/releases/tag/v0.24.6",
+    "asset_count": 54,
+    "cli_version_output": "photocraft-cli 0.24.6 (3d66f4ef4, 2026-12-10)",
+    "mcp_protocol_version": "2025-06-18",
+    "artifacts": {
+      "linux_x86_64": {
+        "archive": "photocraft-0.24.6-linux-x86_64.tar.gz",
+        "archive_url": "https://github.com/storytold/photocraft/releases/download/v0.24.6/photocraft-0.24.6-linux-x86_64.tar.gz",
+        "archive_sha256": "b4fe2594df1481a3c24348ecfaab2611e8594f757373b70975f5802635a27859",
+        "cli_entry": "photocraft-0.24.6-linux-x86_64/bin/photocraft-cli",
+        "cli_sha256": "52b56b9ada552586711301e921ba45e5190b186b1c1097b86a9c98bb8e221755",
+        "checksum_verified_against": [
+          "github_release_api_digest",
+          "SHA256SUMS.txt"
+        ]
+      },
+      "windows_x64": {
+        "archive": "photocraft-0.24.6-windows-x64-portable.zip",
+        "archive_url": "https://github.com/storytold/photocraft/releases/download/v0.24.6/photocraft-0.24.6-windows-x64-portable.zip",
+        "archive_sha256": "1ea07afe59fc0e750f3d6bc529fce1834fe36f7985e214e160e84cbe6300b5eb",
+        "cli_entry": "photocraft-cli.exe",
+        "cli_sha256": "d8f8418cd896618dda44d313d6ab6deaf95a17c90aaedcbfacebf10b586f5849",
+        "checksum_verified_against": [
+          "github_release_api_digest",
+          "SHA256SUMS.txt"
+        ]
+      }
+    }
+  },
+  "runtime_discovery": {
+    "commands_json_count": 1040,
+    "mcp_command_list_count": 961,
+    "serve_methods_count": 19,
+    "serve_methods": [
+      "engine.execute",
+      "jobs.list",
+      "jobs.cancel",
+      "engine.commands",
+      "session.list",
+      "doc.open",
+      "doc.place",
+      "doc.replaceSmartObject",
+      "doc.new",
+      "doc.save",
+      "doc.exportLayers",
+      "doc.exportDataSets",
+      "doc.importDataSets",
+      "doc.inspect",
+      "doc.render",
+      "doc.select",
+      "doc.close",
+      "batch",
+      "methods"
+    ],
+    "mcp_tools_count": 20,
+    "mcp_tools": [
+      "agent_folders",
+      "command_batch",
+      "command_list",
+      "command_run",
+      "doc_close",
+      "doc_export",
+      "doc_export_data_sets",
+      "doc_export_layers",
+      "doc_import_data_sets",
+      "doc_inspect",
+      "doc_new",
+      "doc_open",
+      "doc_place",
+      "doc_replace_smart_object",
+      "doc_save",
+      "doc_select",
+      "jobs_cancel",
+      "jobs_list",
+      "render_preview",
+      "session_list"
+    ],
+    "image_batch_preflight": {
+      "required_mcp_tools_checked": 9,
+      "required_mcp_tools_valid": 9,
+      "required_engine_commands_checked": 7,
+      "required_engine_commands_valid": 7
+    }
+  },
+  "rfc0052_headless_coverage": {
+    "source_url": "https://github.com/storytold/photocraft/blob/v0.24.6/docs/parity-checklist.md",
+    "qualified_tag": "v0.24.6",
+    "menu_items_live": 672,
+    "menu_items_total": 672,
+    "yes": 521,
+    "no": 48,
+    "no_breakdown": {
+      "window": 48,
+      "os": 0,
+      "engine_gap": 0
+    },
+    "partial": 0,
+    "unknown": 103,
+    "unreleased_main_snapshot": {
+      "commit": "a32853ca32c6495efde43f462f4521f61a9d4048",
+      "date": "2026-12-25T23:51:05Z",
+      "source_url": "https://github.com/storytold/photocraft/blob/a32853ca32c6495efde43f462f4521f61a9d4048/docs/parity-checklist.md",
+      "menu_items_live": 714,
+      "menu_items_total": 718,
+      "yes": 557,
+      "no": 57,
+      "no_breakdown": {
+        "window": 53,
+        "os": 0,
+        "engine_gap": 4
+      },
+      "partial": 0,
+      "unknown": 104,
+      "qualified": false
+    }
+  },
+  "confinement_audit": {
+    "references": {
+      "rfc_0015": "https://github.com/storytold/craft-contrib/blob/main/rfcs/0015-confined-file-access.md",
+      "rfc_0090": "https://github.com/storytold/craft-contrib/blob/main/rfcs/0090-rule-18-connected-agents.md"
+    },
+    "observed_on_v0_24_6_windows_cli": {
+      "mcp_without_headless_or_roots": {
+        "exit_code": 0,
+        "answered_initialize": true,
+        "rfc_status": "upstream_gap_rfc0090"
+      },
+      "mcp_headless_without_roots": {
+        "exit_code": 0,
+        "answered_initialize": true,
+        "rfc_status": "upstream_gap_rfc0015_s1_2"
+      },
+      "mcp_headless_read_root_only": {
+        "exit_code": 0,
+        "answered_initialize": true,
+        "rfc_status": "upstream_gap_rfc0015_s1_2"
+      },
+      "mcp_headless_write_root_only": {
+        "exit_code": 0,
+        "answered_initialize": true,
+        "rfc_status": "upstream_gap_rfc0015_s1_2"
+      },
+      "mcp_headless_missing_read_root": {
+        "exit_code": 1,
+        "answered_initialize": false,
+        "rfc_status": "enforced"
+      },
+      "mcp_headless_duplicate_write_root": {
+        "exit_code": 2,
+        "answered_initialize": false,
+        "rfc_status": "enforced"
+      },
+      "mcp_bridge_with_root_flags": {
+        "exit_code": 2,
+        "answered_initialize": false,
+        "rfc_status": "enforced"
+      },
+      "mcp_bridge_both_token_and_token_file": {
+        "exit_code": 2,
+        "answered_initialize": false,
+        "rfc_status": "enforced"
+      },
+      "mcp_bridge_valid_token_unreachable_desktop": {
+        "exit_code": 0,
+        "answered_initialize": true,
+        "rfc_status": "upstream_gap_rfc0090_lazy_connect"
+      },
+      "commands_one_shot_with_root_flag": {
+        "exit_code": 2,
+        "rfc_status": "enforced"
+      }
+    },
+    "adapter_guarantees": [
+      "CliTransport.run refuses --automation-read-root and --automation-write-root on one-shot subcommands",
+      "CliTransport.info requires configured PHOTOCRAFT_READ_ROOT and runs via scoped serve batch",
+      "execute_photocraft_image_batch requires both read_root and write_root and isolates the child MCP process to a private staging directory",
+      "control_channel.read_token rejects configuring both PHOTOCRAFT_CONTROL_TOKEN and PHOTOCRAFT_CONTROL_TOKEN_FILE without echoing credentials",
+      "control_channel requires an auth frame before dispatching any UI request and fails closed without a token",
+      "adapter keeps mcp invocation without --headless to preserve compatibility with PhotoCraft v0.2.0 through v0.15.1"
+    ]
+  },
+  "verification_matrix": {
+    "windows_x64_cli_readback": {
+      "status": "verified",
+      "harness": "scripts/native_readback.py",
+      "checks_passed": 14,
+      "checks_total": 14,
+      "scope": "Official Windows x64 v0.24.6 CLI + dcc-mcp-core 0.22.6 HTTP MCP; read-only commands/methods/document_info on synthetic 16x12 PNG"
+    },
+    "windows_x64_bounded_editing": {
+      "status": "unsupported_by_design",
+      "reason": "Typed image batch publication requires POSIX dir_fd and O_NOFOLLOW primitives; Windows fails closed before spawning the native engine"
+    },
+    "linux_x86_64_bounded_editing": {
+      "status": "pending_ci",
+      "harness": "scripts/native_showcase.py",
+      "ci_job": "Official Linux native image workflow",
+      "note": "CI workflow updated to official v0.24.6 Linux tarball and CLI SHA-256; native export PNG validation now accepts a bounded iCCP color profile emitted by v0.24.6 while keeping external inputs strictly filtered. Do not treat as qualified until that CI job passes."
+    },
+    "desktop_gui_control_channel": {
+      "status": "unqualified",
+      "note": "Covered by offline unit tests and in-process loopback fake socket server only; no live desktop GUI session qualified"
+    },
+    "web_wasm": {
+      "status": "unqualified",
+      "source_url": "https://github.com/storytold/photocraft/blob/3d66f4ef4448acd3ff969884df052d4b8cacf2f7/apps/photocraft-web/src/web.rs",
+      "note": "No exported live-document editing command dispatcher found in the v0.24.6 browser shell"
+    }
+  },
+  "promotion_readiness": {
+    "current_tier": "experimental",
+    "target_tier": "supported_headless",
+    "required_criteria": [
+      "Official Linux native image workflow CI job passes against v0.24.6 (round-trip save/close/reopen, mask, Curves, pixel and container checks, rejection recovery, and process cleanup)",
+      "Windows and Linux CLI discovery validated against official portable/installer layouts and Craft Launcher manifest hints",
+      "Deterministic error handling verified for missing binary, bad roots, mutually exclusive control credentials, timeouts, and non-replayed partial failures",
+      "Upstream RFC-0015 and RFC-0090 startup/connected-mode confinement gaps closed before qualifying bridged or default live MCP modes",
+      "No unexplained regression in bounded round-trip fixtures across supported Python 3.9+ and dcc-mcp-core >=0.22.2"
+    ]
+  },
+  "historical_qualifications": [
+    {
+      "tag": "v0.15.1",
+      "commit": "60c87b9884fdae0e464614d482a3bc435cbbc578",
+      "reference": "docs/storytold/integration-slice.md"
+    },
+    {
+      "tag": "v0.8.2",
+      "commit": "d43db3e153c76aefce9b32cef9099e458eaf17a8",
+      "reference": "docs/native-image-workflow.md"
+    }
+  ]
+}
