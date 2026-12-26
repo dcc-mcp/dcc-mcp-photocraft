@@ -1,5 +1,19 @@
 # Changelog
 
+## [0.5.0](https://github.com/dcc-mcp/dcc-mcp-photocraft/compare/v0.4.0...v0.5.0) (2026-12-26)
+
+
+### Features
+
+* refresh PhotoCraft v0.24.6 qualification and confinement checks ([3d553ed](https://github.com/dcc-mcp/dcc-mcp-photocraft/commit/3d553ed683b0ff370dce268bf2b941b9d12ec485))
+* refresh PhotoCraft v0.24.6 qualification and confinement checks ([43e05a0](https://github.com/dcc-mcp/dcc-mcp-photocraft/commit/43e05a0c3cac3de0fac3a192349c282f31a95a72))
+
+
+### Bug Fixes
+
+* **ci:** update pinned vx-just-toolchain workflow SHA ([210b2f3](https://github.com/dcc-mcp/dcc-mcp-photocraft/commit/210b2f38d7a217361d320293083bf6e6aef0faa5))
+* **image-batch:** allow bounded iCCP profiles on native PNG exports ([e25ae8e](https://github.com/dcc-mcp/dcc-mcp-photocraft/commit/e25ae8e20147b3bec83885a61836514f9b8a74ca))
+
 ## [0.4.0](https://github.com/dcc-mcp/dcc-mcp-photocraft/compare/v0.3.0...v0.4.0) (2026-12-18)
 
 
