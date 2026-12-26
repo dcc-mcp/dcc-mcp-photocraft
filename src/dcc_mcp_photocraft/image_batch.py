@@ -35,6 +35,7 @@ MAX_DIMENSION = 4096
 MAX_PIXELS = 4_194_304
 MAX_LAYER_PIXELS = 16_777_216
 MAX_INPUT_BYTES = 32 * 1024 * 1024
+MAX_ICCP_BYTES = 1024 * 1024
 MAX_OUTPUT_BYTES = 128 * 1024 * 1024
 MAX_TOTAL_OUTPUT_BYTES = 256 * 1024 * 1024
 MAX_BATCH_BYTES = 256 * 1024
@@ -230,15 +231,18 @@ def _read_regular(parent: int, name: str, limit: int) -> bytes:
         os.close(descriptor)
 
 
-def _png(data: bytes) -> dict[str, Any]:
+def _png(data: bytes, *, allow_iccp: bool = False) -> dict[str, Any]:
     """Validate bounded noninterlaced 8-bit RGB/RGBA PNG and read its pixels.
 
     Restricting imports to this explicit subset avoids accepting native projects,
     animation, exotic decoders or unbounded decompression as image inputs.
+    ``allow_iccp`` is reserved for native ``doc_export`` readback (for example
+    PhotoCraft v0.24.6 embeds an ``iCCP`` color profile) and keeps CRC, header,
+    placement, duplicate, and inflated-size bounds.
     """
     if data[:8] != b"\x89PNG\r\n\x1a\n":
         raise CliError("input/export is not a PNG")
-    offset, compressed, header, ended = 8, bytearray(), None, False
+    offset, compressed, header, ended, iccp_seen = 8, bytearray(), None, False, False
     while offset < len(data):
         if offset + 12 > len(data):
             raise CliError("truncated PNG")
@@ -267,6 +271,26 @@ def _png(data: bytes) -> dict[str, Any]:
             if size or offset + 12 != len(data):
                 raise CliError("invalid PNG end or trailing data")
             ended = True
+        elif kind == b"iCCP" and allow_iccp:
+            if iccp_seen or header is None or compressed:
+                raise CliError("invalid or duplicate PNG color profile")
+            nul = payload.find(b"\x00")
+            if not 1 <= nul <= 79 or nul + 2 > len(payload) or payload[nul + 1] != 0:
+                raise CliError("invalid PNG color profile header")
+            try:
+                iccp_decoder = zlib.decompressobj()
+                profile = iccp_decoder.decompress(payload[nul + 2 :], MAX_ICCP_BYTES + 1)
+            except zlib.error as exc:
+                raise CliError("invalid PNG color profile compression") from exc
+            if (
+                not profile
+                or len(profile) > MAX_ICCP_BYTES
+                or not iccp_decoder.eof
+                or iccp_decoder.unused_data
+                or iccp_decoder.unconsumed_tail
+            ):
+                raise CliError("PNG color profile exceeds its bounded size or is malformed")
+            iccp_seen = True
         elif kind not in {b"sRGB", b"gAMA", b"cHRM", b"pHYs"}:
             # Do not pass compressed profiles/text or arbitrary metadata to the
             # native decoder: byte limits alone do not bound their inflation.
@@ -1039,7 +1063,7 @@ def _run_steps(
                     "positions": {alias: positions[layer] for alias, layer in aliases.items()},
                 }
             else:
-                pixels = _png(content)
+                pixels = _png(content, allow_iccp=True)
                 if (pixels["width"], pixels["height"]) != (width, height):
                     raise CliError("native export dimensions do not match the owned document")
                 output["pixels"] = pixels

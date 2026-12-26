@@ -211,7 +211,7 @@
       "status": "pending_ci",
       "harness": "scripts/native_showcase.py",
       "ci_job": "Official Linux native image workflow",
-      "note": "CI workflow updated to official v0.24.6 Linux tarball and CLI SHA-256; do not treat as qualified until that CI job passes"
+      "note": "CI workflow updated to official v0.24.6 Linux tarball and CLI SHA-256; native export PNG validation now accepts a bounded iCCP color profile emitted by v0.24.6 while keeping external inputs strictly filtered. Do not treat as qualified until that CI job passes."
     },
     "desktop_gui_control_channel": {
       "status": "unqualified",

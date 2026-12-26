@@ -165,6 +165,13 @@ for line in sys.stdin:
   elif name=='doc_export':
    target=root/a['path']
    if mode=='output_symlink':target.symlink_to(root/'input-0.png')
+   elif mode=='export_iccp':
+    import struct, zlib
+    phys_p=struct.pack('>IIB',2835,2835,1)
+    phys=struct.pack('>I',len(phys_p))+b'pHYs'+phys_p+struct.pack('>I',zlib.crc32(b'pHYs'+phys_p)&0xffffffff)
+    iccp_p=b'_\x00\x00'+zlib.compress(b'\x00'*36+b'acsp'+b'\x00'*88)
+    iccp=struct.pack('>I',len(iccp_p))+b'iCCP'+iccp_p+struct.pack('>I',zlib.crc32(b'iCCP'+iccp_p)&0xffffffff)
+    target.write_bytes(pixels[:33]+phys+iccp+pixels[33:])
    else:target.write_bytes(pixels)
    if mode=='publication_race':pathlib.Path(os.environ['TEST_DESTINATION']).write_bytes(b'concurrent owner')
    value={'path':a['path']}
@@ -752,6 +759,83 @@ def test_unbounded_png_metadata_never_reaches_native(kind):
     data = png()
     with pytest.raises(CliError, match="metadata"):
         batch._png(data[:-12] + chunk + data[-12:])
+
+
+def _chunk(kind: bytes, payload: bytes) -> bytes:
+    return struct.pack(">I", len(payload)) + kind + payload + struct.pack(">I", zlib.crc32(kind + payload) & 0xFFFFFFFF)
+
+
+def _with_ancillary(data: bytes, *chunks: bytes, after_idat: bool = False) -> bytes:
+    pos = len(data) - 12 if after_idat else 33
+    return data[:pos] + b"".join(chunks) + data[pos:]
+
+
+def test_export_png_accepts_bounded_iccp_profile_while_input_rejects():
+    phys = _chunk(b"pHYs", struct.pack(">IIB", 2835, 2835, 1))
+    profile = b"\x00" * 36 + b"acsp" + b"\x00" * 88
+    iccp = _chunk(b"iCCP", b"_\x00\x00" + zlib.compress(profile))
+    base = png()
+    tagged = _with_ancillary(base, phys, iccp)
+    with pytest.raises(CliError, match="metadata"):
+        batch._png(tagged)
+    assert batch._png(tagged, allow_iccp=True)["rgba_sha256"] == batch._png(base)["rgba_sha256"]
+
+
+@pytest.mark.parametrize(
+    "case, match",
+    [
+        ("duplicate", "duplicate"),
+        ("after_idat", "duplicate"),
+        ("empty_name", "header"),
+        ("long_name", "header"),
+        ("bad_method", "header"),
+        ("truncated_header", "header"),
+        ("bad_zlib", "compression"),
+        ("trailing_zlib", "exceeds"),
+        ("empty_profile", "exceeds"),
+        ("oversized", "exceeds"),
+        ("bad_crc", "checksum"),
+    ],
+)
+def test_export_png_rejects_malformed_or_oversized_iccp(case, match):
+    base = png()
+    good_profile = b"\x00" * 36 + b"acsp" + b"\x00" * 88
+    good_iccp = _chunk(b"iCCP", b"_\x00\x00" + zlib.compress(good_profile))
+    if case == "duplicate":
+        data = _with_ancillary(base, good_iccp, good_iccp)
+    elif case == "after_idat":
+        data = _with_ancillary(base, good_iccp, after_idat=True)
+    elif case == "empty_name":
+        data = _with_ancillary(base, _chunk(b"iCCP", b"\x00\x00" + zlib.compress(good_profile)))
+    elif case == "long_name":
+        data = _with_ancillary(base, _chunk(b"iCCP", b"a" * 80 + b"\x00\x00" + zlib.compress(good_profile)))
+    elif case == "bad_method":
+        data = _with_ancillary(base, _chunk(b"iCCP", b"_\x00\x01" + zlib.compress(good_profile)))
+    elif case == "truncated_header":
+        data = _with_ancillary(base, _chunk(b"iCCP", b"_\x00"))
+    elif case == "bad_zlib":
+        data = _with_ancillary(base, _chunk(b"iCCP", b"_\x00\x00not-zlib"))
+    elif case == "trailing_zlib":
+        data = _with_ancillary(base, _chunk(b"iCCP", b"_\x00\x00" + zlib.compress(good_profile) + b"tail"))
+    elif case == "empty_profile":
+        data = _with_ancillary(base, _chunk(b"iCCP", b"_\x00\x00" + zlib.compress(b"")))
+    elif case == "oversized":
+        data = _with_ancillary(base, _chunk(b"iCCP", b"_\x00\x00" + zlib.compress(b"x" * (batch.MAX_ICCP_BYTES + 1))))
+    else:
+        corrupt = bytearray(good_iccp)
+        corrupt[-1] ^= 0xFF
+        data = _with_ancillary(base, bytes(corrupt))
+    with pytest.raises(CliError, match=match):
+        batch._png(data, allow_iccp=True)
+
+
+@SECURE
+def test_native_export_with_iccp_succeeds_end_to_end(fake_host, monkeypatch):
+    monkeypatch.setenv("TEST_NATIVE_MODE", "export_iccp")
+    report = batch.execute_image_batch(fake_host.transport, [opening(), operation("export_png", output="result.png")])
+    assert report["ok"] and report["status"] == "completed"
+    assert len(report["outputs"]) == 1 and report["outputs"][0]["verified"] is True
+    assert report["outputs"][0]["pixels"]["rgba_sha256"] == batch._png(png())["rgba_sha256"]
 
 
 @SECURE
