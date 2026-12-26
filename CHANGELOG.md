@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.5.1](https://github.com/dcc-mcp/dcc-mcp-photocraft/compare/v0.5.0...v0.5.1) (2026-12-26)
+
+
+### Documentation
+
+* refresh the generated DCC Buddy host matrix pointer ([#23](https://github.com/dcc-mcp/dcc-mcp-photocraft/issues/23)) ([fe7a69a](https://github.com/dcc-mcp/dcc-mcp-photocraft/commit/fe7a69af69e2d1bf3220051f05eb87bf993599dd))
+
 ## [0.5.0](https://github.com/dcc-mcp/dcc-mcp-photocraft/compare/v0.4.0...v0.5.0) (2026-12-26)
 
 
